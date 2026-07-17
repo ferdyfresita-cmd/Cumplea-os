@@ -1,21 +1,272 @@
-MIT License
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Te ha llegado una carta de Hogwarts!</title>
+    <!-- Fuentes de Google inspiradas en el mundo mágico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-Copyright (c) 2026 ferdyfresita-cmd
+        body {
+            background-color: #1a120b;
+            background-image: radial-gradient(circle, #2c1e13 0%, #0f0b07 100%);
+            font-family: 'Special Elite', opacity, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+        /* Contenedor de la carta con animación de entrada */
+        .envelope-container {
+            width: 100%;
+            max-width: 550px;
+            perspective: 1000px;
+            animation: unfold 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+        @keyframes unfold {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+        /* Estilo del pergamino de la carta */
+        .letter {
+            background: #f4ecd8;
+            background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 100% 24px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(139, 105, 50, 0.2);
+            padding: 40px 30px;
+            border: 2px solid #dfd3b6;
+            position: relative;
+        }
+
+        /* Bordes mágicos internos */
+        .letter::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(116, 28, 28, 0.2);
+            pointer-events: none;
+        }
+
+        /* Encabezado estilo Hogwarts */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hogwarts-crest {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: inline-block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #741c1c; /* Rojo Gryffindor / Borgoña institucional */
+            font-size: 22px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+
+        .school-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Cuerpo de la carta */
+        .content {
+            color: #2b251f;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .salutation {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .main-text {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* Detalles del evento destacados */
+        .details-box {
+            background: rgba(116, 28, 28, 0.05);
+            border-left: 3px solid #741c1c;
+            padding: 15px;
+            margin: 25px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .detail-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            font-family: 'Cinzel', serif;
+            color: #741c1c;
+            font-weight: bold;
+            width: 85px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .value {
+            color: #332a22;
+        }
+
+        .signature {
+            margin-top: 35px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        /* Botones de acción */
+        .actions {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-location {
+            background-color: #741c1c;
+            color: #f4ecd8;
+            border: 1px solid #9c2727;
+        }
+
+        /* Pequeño destello mágico de fondo */
+        .sparkle {
+            position: absolute;
+            color: rgba(223, 211, 182, 0.4);
+            font-size: 18px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-container">
+        <div class="letter">
+            <!-- Destellos decorativos en las esquinas -->
+            <div class="sparkle" style="top: 20px; left: 20px;">⚡</div>
+            <div class="sparkle" style="top: 20px; right: 20px;">🦉</div>
+            
+            <div class="header">
+                <div class="hogwarts-crest">🏰</div>
+                <h1>Colegio Hogwarts de Magia y Hechicería</h1>
+                <div class="school-subtitle">Departamento de Fiestas y Celebraciones</div>
+            </div>
+
+            <div class="content">
+                <p class="salutation">Querido(a) amigo(a),</p>
+                
+                <p class="main-text">
+                    Tenemos el placer de informarle que ha sido seleccionado para celebrar el 
+                    <strong>70° Aniversario</strong> de la gran maga <strong>Elena Pocasangre</strong>. 
+                    A continuación, encontrará los datos de la locación y el traslador oficial para su llegada:
+                </p>
+
+                <div class="details-box">
+                    <div class="detail-item">
+                        <span class="label">Fecha:</span>
+                        <span class="value">25 de Julio de 2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Hora:</span>
+                        <span class="value">17:00 horas</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Lugar:</span>
+                        <span class="value">24 calle A 7-51 zona 2, Parque San Ángel</span>
+                    </div>
+                </div>
+
+                <p class="main-text">
+                    Por favor, envíe su respuesta vía lechuza o utilizando los artefactos muggles provistos abajo lo antes posible.
+                </p>
+
+                <p class="signature">
+                    Atentamente,<br>
+                    <strong>Subcomité de Cumpleaños Mágicos</strong>
+                </p>
+            </div>
+
+            <div class="actions">
+                <!-- Botón de WhatsApp -->
+                <a href="https://api.whatsapp.com/send?phone=50241207188&text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Elena%20Pocasangre%F0%9F%A6%89%E2%9A%A1" 
+                   target="_blank" 
+                   class="btn btn-whatsapp">
+                    💬 Confirmar Asistencia por WhatsApp
+                </a>
+
+                <!-- Botón de Ubicación (Google Maps) -->
+                <a href="https://www.google.com/maps/search/?api=1&query=24+calle+A+7-51+zona+2+Parque+San+Angel" 
+                   target="_blank" 
+                   class="btn btn-location">
+                    📍 Ver Ubicación en el Mapa
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
